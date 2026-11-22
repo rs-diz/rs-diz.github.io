@@ -137,6 +137,16 @@ a{color:inherit}
 .form__sel select{appearance:none;-webkit-appearance:none;padding-right:48px;cursor:pointer}
 .form__sel select option{background:#262825}
 .form__sel::after{content:"";position:absolute;right:20px;top:50%;border:5px solid transparent;border-top:6px solid var(--ink);border-bottom:0;translate:0 -50%;pointer-events:none}
+.form__f .form__ok{display:flex;align-items:flex-start;gap:14px;font-size:13px;line-height:1.55;color:var(--mist);cursor:pointer}
+.form__f .form__ok input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin-top:1px;padding:0;border-radius:6px;background:#262825;border:1px solid rgba(242,241,245,.3);cursor:pointer;display:grid;place-content:center;transition:background-color .2s,border-color .2s}
+.form__f .form__ok input::after{content:"";width:6px;height:11px;border:solid #1E201D;border-width:0 2px 2px 0;rotate:45deg;translate:0 -1px;opacity:0;transition:opacity .15s}
+.form__f .form__ok input:checked{background:var(--lav);border-color:var(--lav)}
+.form__f .form__ok input:checked::after{opacity:1}
+.form__f .form__ok input:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+.form__f .form__ok.is-err input{border-color:#E08A8A}
+.form__f .form__ok.is-err{color:#E9B1B1}
+.form__f .form__ok a{color:var(--soft);text-underline-offset:3px}
+.form__f .form__ok a:hover{color:var(--ink)}
 .form__f button{justify-self:start;border:0;cursor:pointer;margin-top:8px}
 .form__note{font-size:14px;color:var(--mist)}
 
@@ -171,6 +181,12 @@ a{color:inherit}
 .talk__alt a .pill__dot{background:var(--ink);color:var(--deep)}
 .talk__alt a:hover .pill__dot{background:var(--deep);color:var(--ink)}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(60px,8vw,110px);font-size:13px;color:var(--mist)}
+.legal{display:flex;justify-content:space-between;align-items:flex-start;gap:20px 48px;flex-wrap:wrap;margin-top:clamp(60px,8vw,110px);padding-top:28px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--mist)}
+.legal b{display:block;font-weight:500;color:var(--soft)}
+.legal__links{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px}
+.legal__links a{color:var(--soft);text-decoration:underline;text-decoration-color:rgba(242,241,245,.3);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.legal__links a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.legal+.foot{margin-top:28px}
 
 /* ---------- телефон ---------- */
 @media (max-width:900px){
@@ -444,6 +460,7 @@ a{color:inherit}
       <label>Телефон или&nbsp;Telegram<input name="contact" placeholder="+7 900 000-00-00 или @ник" autocomplete="tel" required></label>
       <label>Какая услуга нужна<span class="form__sel"><select name="service"><option>Одностраничный сайт / лендинг</option><option>Многостраничный сайт</option><option>Интернет-магазин</option><option>Фирменный стиль</option><option>Презентации, гайды</option><option>Пока не знаю, нужна консультация</option></select></span></label>
       <label>Пара слов о&nbsp;задаче<textarea name="about" rows="3" placeholder="Чем занимаетесь, есть ли сайт сейчас"></textarea></label>
+      <label class="form__ok"><input type="checkbox" name="consent" required><span>Даю&nbsp;<a href="soglasie/" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="politika/" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
       <button class="pill pill--grad" type="submit">Отправить заявку <span class="pill__dot" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></button>
       <p class="form__note" hidden>Откроется WhatsApp с&nbsp;готовым сообщением&nbsp;– осталось нажать «Отправить».</p>
     </form>
@@ -464,6 +481,14 @@ a{color:inherit}
     <a class="pill pill--line" href="https://t.me/sakina_web?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D0%BD%D0%B0%20%D0%B2%D0%B8%D1%82%D1%80%D0%B8%D0%BD%D0%B5%20%E2%80%93%20%D1%80%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%3F" target="_blank" rel="noopener">Telegram <span class="pill__dot" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></a>
     <a class="pill pill--line" href="https://wa.me/79188896809?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D0%BD%D0%B0%20%D0%B2%D0%B8%D1%82%D1%80%D0%B8%D0%BD%D0%B5%20%E2%80%93%20%D1%80%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%3F" target="_blank" rel="noopener">WhatsApp <span class="pill__dot" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></a>
     <a class="pill pill--line" href="https://max.ru/u/f9LHodD0cOK1do-sed9O1LImbujyyiiDYI3Ce8hmCyld5-IC5t_XByDoylw" target="_blank" rel="noopener">MAX <span class="pill__dot" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></a>
+  </div>
+  <div class="legal">
+    <p><b>Абдулкасимова Сакина Ахмедовна</b>Самозанятая (плательщик налога на&nbsp;профессиональный доход)<br>ИНН&nbsp;057302412238</p>
+    <ul class="legal__links">
+      <li><a href="oferta/">Договор оферты</a></li>
+      <li><a href="politika/">Политика конфиденциальности</a></li>
+      <li><a href="soglasie/">Согласие на&nbsp;обработку данных</a></li>
+    </ul>
   </div>
   <div class="foot"><span>Kasimova_website, 2026</span><span>Сайты, брендинг и продвижение</span></div>
 </footer>
@@ -533,10 +558,12 @@ a{color:inherit}
 // форма: собирает сообщение и открывает WhatsApp
 (function(){
   var f=document.getElementById('lead'); if(!f) return;
+  f.elements.consent.addEventListener('change',function(){ if(this.checked) this.closest('.form__ok').classList.remove('is-err'); });
   f.addEventListener('submit',function(e){
     e.preventDefault(); var ok=true;
     ['name','contact'].forEach(function(n){ var el=f.elements[n]; var bad=!el.value.trim(); el.classList.toggle('is-err',bad); if(bad) ok=false; });
-    if(!ok){ f.querySelector('.is-err').focus(); return; }
+    var ck=f.elements.consent, okLbl=ck.closest('.form__ok'); okLbl.classList.toggle('is-err',!ck.checked); if(!ck.checked) ok=false;
+    if(!ok){ var bad=f.querySelector('input.is-err')||ck; bad.focus(); return; }
     var t='Здравствуйте! Заявка с витрины.\nИмя: '+f.elements.name.value.trim()+'\nКонтакт: '+f.elements.contact.value.trim()+'\nУслуга: '+f.elements.service.value+(f.elements.about.value.trim()?'\nО задаче: '+f.elements.about.value.trim():'');
     f.querySelector('.form__note').hidden=false;
     window.open('https://wa.me/79188896809?text='+encodeURIComponent(t),'_blank','noopener');
